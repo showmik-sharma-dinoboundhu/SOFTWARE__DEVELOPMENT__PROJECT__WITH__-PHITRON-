@@ -3,6 +3,6 @@ from django.contrib.auth.forms import UserCreationForm
 
 
 class RegisterForm(UserCreationForm):
-    class Meta(UserCreationForm.Meta):
+    class Meta: # pyright: ignore[reportIncompatibleVariableOverride]
         model = User
-        fields = UserCreationForm.Meta.fields
+        fields = ['username', 'first_name', 'last_name', 'email']
