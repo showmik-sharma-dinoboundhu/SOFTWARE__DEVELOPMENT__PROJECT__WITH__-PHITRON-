@@ -9,6 +9,7 @@ def home(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             form.save(commit=False)
+            print(form.cleaned_data)
             
     # Get btn hole:
     else:
