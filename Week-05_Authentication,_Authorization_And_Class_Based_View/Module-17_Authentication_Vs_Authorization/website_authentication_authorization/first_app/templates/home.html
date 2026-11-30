@@ -8,7 +8,7 @@
   </head>
   <body>
 
-    {% if messages %}
+    {% comment %} {% if messages %}
       {% for m in messages %}
         <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
           <div class="toast-header">
@@ -22,7 +22,19 @@
           </div>
       </div>
       {% endfor %}
+    {% endif %} {% endcomment %}
+
+
+
+
+  {% comment %} Another way {% endcomment %}
+  {% if messages %}
+      {% for m in messages %}
+        {{m}}
+      {% endfor %}
     {% endif %}
+
+
     
     <h1>Hello, world!</h1>
     

@@ -11,6 +11,9 @@ def home(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             messages.success(request, "Account Created Successfully")
+            messages.warning(request, "Warning")
+            messages.info(request, "Information")
+        
             form.save()
             # form.save(commit=False)
             print(form.cleaned_data)
