@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from . forms import RegisterForm
 from django.contrib import messages
 from django.contrib.auth.forms import AuthenticationForm
-from django.contrib.auth import authenticate, login as auth_login, logout
+from django.contrib.auth import authenticate, login, logout # type: ignore
 
 
 # Create your views here.
@@ -72,21 +72,22 @@ def signup(request):
 
 
 # login page:
-def login(request):
+def userLogin(request):
     if request.method == "POST":
         form = AuthenticationForm(request=request, data = request.POST)
         if form.is_valid():
             username = form.cleaned_data['username']
             userpass = form.cleaned_data['password']
             user = authenticate(username = username, password = userpass) # check kortechi user DB te  ache ki na
-            if user is not None:
-                auth_login(request, user)
+            if username is not None:
+                login(request, user) # type: ignore
                 return redirect('profile') #profile page e redirect korbe
                 
     else:
         form = AuthenticationForm()
-        return render(request, 'login.html', {"form" : form})
+        
+    return render(request, 'login.html', {"form" : form})
     
 
 def profile(request):
-    return render(request, 'profile.html')
+    return render(request, 'profile.html', {'user' : request.user})
