@@ -7,6 +7,11 @@
     <form style="width: 50%; margin: auto" novalidate method="post">
         <h1>Loging Page</h1>
         {% csrf_token %}
+        {% if form.non_field_errors %}
+            {% for er in form.non_field_errors %}
+                <p class="bg-danger text-white p-4">{{er}}</p>
+            {% endfor %}
+        {% endif %}
 
         {% comment %}
         Crispy Forms

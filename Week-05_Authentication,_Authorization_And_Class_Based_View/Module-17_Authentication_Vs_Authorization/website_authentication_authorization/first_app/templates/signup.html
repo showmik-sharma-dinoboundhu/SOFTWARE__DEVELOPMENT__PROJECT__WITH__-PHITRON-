@@ -48,6 +48,14 @@
         <button type="submit" class="btn btn-primary">
             Submit
         </button>
+        <br>
+
+
+
+        {% comment %} If already have an account then show: {% endcomment %}
+        <small>
+            Already have an Account, Please Login. <a href="{% url "login" %}">Login</a>
+        </small>
 
     </form>
 
