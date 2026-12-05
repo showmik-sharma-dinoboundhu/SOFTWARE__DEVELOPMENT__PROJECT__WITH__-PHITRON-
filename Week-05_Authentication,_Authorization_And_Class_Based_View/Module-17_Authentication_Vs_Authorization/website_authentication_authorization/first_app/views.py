@@ -1,8 +1,10 @@
 from django.shortcuts import render, redirect
 from . forms import RegisterForm
 from django.contrib import messages
-from django.contrib.auth.forms import AuthenticationForm
-from django.contrib.auth import authenticate, login, logout # type: ignore
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, SetPasswordForm
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash # type: ignore
+
+
 
 
 # Create your views here.
@@ -121,3 +123,18 @@ def profile(request):
 def userLogout(request):
     logout(request)
     return redirect('login')
+
+
+
+# Change Password:
+def passChange(request):
+    if request.method == "POST":
+        form = PasswordChangeForm(user=request.user, data = request.POST)
+        if form.is_valid():
+            form.save()
+            update_session_auth_hash(request, form.cleaned_data['user'])
+            return redirect('profile')
+    
+    else:
+        form = PasswordChangeForm(user=request.user)
+    return render(request, "passchange.html", {"form" : form})

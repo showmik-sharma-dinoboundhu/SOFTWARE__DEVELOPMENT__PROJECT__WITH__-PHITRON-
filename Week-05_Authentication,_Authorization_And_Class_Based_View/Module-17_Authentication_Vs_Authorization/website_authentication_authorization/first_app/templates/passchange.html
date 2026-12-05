@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block body %}
+
+<div class="container mt-5">
+    <form style="width: 50%; margin: auto" novalidate method="post">
+        <h1>Password Change Page</h1>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            {% for er in form.non_field_errors %}
+                <p class="bg-danger text-white p-4">{{er}}</p>
+            {% endfor %}
+        {% endif %}
+
+        {% comment %}
+        Crispy Forms
+        {{ form|crispy }}
+        {% endcomment %}
+
+        <!-- Normal Django Form -->
+        {% for fm in form %}
+            <div class="mb-3">
+
+                {{ fm.label_tag }}
+                {{ fm }}
+
+                <p class="text-danger p-4">
+                    {{ fm.errors|striptags }}
+                </p>                    
+
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-warning">
+            Login
+        </button>
+</div>
+
+{% endblock %}
