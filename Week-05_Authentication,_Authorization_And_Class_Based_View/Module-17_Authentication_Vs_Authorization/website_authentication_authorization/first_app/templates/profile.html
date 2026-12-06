@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 
 {% block body %}
 
@@ -6,12 +7,60 @@
     <h1>This is Profile Page</h1>
     <h1>This is {{user}}</h1>
 
+    {% comment %} Messages {% endcomment %}
+    {% if messages %}
+        {% for m in messages %}
+            <p class="bg-success p-2 text-white">
+                {{ m }}
+            </p>
+        {% endfor %}
+    {% endif %}
+    <br/>
+
+
     <p>
-        <a href="{% url 'passchange' %}">Change Password</a>
+        <a class="btn btn-info" href="{% url 'passchange' %}">Change Password</a>
     </p>
     <p>
-        <a href="{% url 'passchangewithout' %}">Change Password Without Old Password</a>
+        <a class="btn btn-warning" href="{% url 'passchangewithout' %}">Change Password Without Old Password</a>
     </p>
+
+
+
+    
+    {% comment %} User data update {% endcomment %}
+    <div class="container mt-5">
+        <form style="width: 50%; margin: auto" novalidate method="post">
+           
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                {% for er in form.non_field_errors %}
+                    <p class="bg-danger text-white p-4">{{er}}</p>
+                {% endfor %}
+            {% endif %}
+
+            {% comment %}
+            Crispy Forms
+            {{ form|crispy }}
+            {% endcomment %}
+
+            <!-- Normal Django Form -->
+            {% for fm in form %}
+                <div class="mb-3">
+
+                    {{ fm.label_tag }}
+                    {{ fm }}
+
+                    {{ fm.errors|striptags }}
+
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-warning">
+                Change Data
+            </button>
+        </form>
+    </div>
 </div>
 
 {% endblock %}

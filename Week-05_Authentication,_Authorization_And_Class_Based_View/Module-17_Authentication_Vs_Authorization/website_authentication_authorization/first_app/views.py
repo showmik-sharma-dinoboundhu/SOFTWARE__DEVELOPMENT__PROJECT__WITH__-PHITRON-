@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from . forms import RegisterForm
+from . forms import RegisterForm, ChangeUserData
 from django.contrib import messages
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm, SetPasswordForm
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash # type: ignore
@@ -110,12 +110,59 @@ def userLogin(request):
         return redirect('profile')
     
 
+
+
+
 # profile page
 def profile(request):
-    if request.user.is_authenticated:
-        return render(request, 'profile.html', {'user' : request.user})
-    else:
-        return redirect('login')
+    # Only for profile:
+        # if request.user.is_authenticated:
+        #     return render(request, 'profile.html', {'user' : request.user})
+        # else:
+        #     return redirect('login')
+    
+    
+    
+# User Data Change/ Update on Profile:
+    # Authenticate user direct go to profile page not Signup page:
+        # jodi authinticate hoy:
+        if request.user.is_authenticated: 
+            
+            # submit btn work:
+            # Post hole:
+            if request.method == "POST":
+                form = ChangeUserData(request.POST, instance = request.user)
+                if form.is_valid():
+                    # Submition messages color:
+                    messages.success(request, "Account Updated Successfully")
+                    
+                    
+                    # Commanding Tags in forms will show after submit:
+                        # messages.success(request, "Account Created Successfully")
+                        # messages.warning(request, "Warning")
+                        # messages.info(request, "Information")
+                    
+                    form.save()
+                    # form.save(commit=False)
+                    # print(form.cleaned_data)
+                    return redirect('profile')
+                    
+            # Get btn hole:
+            else:
+                form = ChangeUserData(instance = request.user)
+            
+            
+            
+            # form register:
+            # form = RegisterForm()
+            
+            return render(request, 'profile.html', {"form" : form})
+        
+        # ar jodi authenticate na hoy:
+        else:
+            return redirect('profile')
+
+
         
 
 
@@ -123,6 +170,9 @@ def profile(request):
 def userLogout(request):
     logout(request)
     return redirect('login')
+
+
+
 
 
 
@@ -173,3 +223,46 @@ def passChangewithout(request):
     # ar jodi authenticate na hoy:
     else:
         return redirect("login")
+    
+    
+    
+    
+    
+# Change/ Update user data:
+def changeUserdata(request):
+    # Authenticate user direct go to profile page not Signup page:
+    # jodi authinticate hoy:
+    if request.user.is_authenticated: 
+        
+        # submit btn work:
+        # Post hole:
+        if request.method == "POST":
+            form = ChangeUserData(request.POST, instance = request.user)
+            if form.is_valid():
+                # Submition messages color:
+                messages.success(request, "Account Updated Successfully")
+                
+                
+                # Commanding Tags in forms will show after submit:
+                    # messages.success(request, "Account Created Successfully")
+                    # messages.warning(request, "Warning")
+                    # messages.info(request, "Information")
+                
+                form.save()
+                # form.save(commit=False)
+                print(form.cleaned_data)
+                
+        # Get btn hole:
+        else:
+            form = ChangeUserData()
+        
+        
+        
+        # form register:
+        # form = RegisterForm()
+        
+        return render(request, 'signup.html', {"form" : form})
+    
+    # ar jodi authenticate na hoy:
+    else:
+        return redirect('signup')
