@@ -128,13 +128,48 @@ def userLogout(request):
 
 # Change Password:
 def passChange(request):
-    if request.method == "POST":
-        form = PasswordChangeForm(user=request.user, data = request.POST)
-        if form.is_valid():
-            form.save()
-            update_session_auth_hash(request, form.cleaned_data['user'])
-            return redirect('profile')
+    # Authenticate user direct go to profile-->change_Password page not login page:
+    # Jodi authenticate hoy:
+    if request.user.is_authenticated:   
+        if request.method == "POST":
+            form = PasswordChangeForm(user=request.user, data = request.POST)
+            if form.is_valid():
+                form.save()
+                # update_session_auth_hash(request, form.cleaned_data['user'])  #Password Update korbe
+                
+                # only data:
+                update_session_auth_hash(request, request.user)    #Password Update Korbe.
+                return redirect('profile')
+        
+        else:
+            form = PasswordChangeForm(user=request.user)
+        return render(request, "passchange.html", {"form" : form})
     
+    # ar jodi authenticate na hoy:
     else:
-        form = PasswordChangeForm(user=request.user)
-    return render(request, "passchange.html", {"form" : form})
+        return redirect('login')
+
+
+
+# Change Password Without Old Password:
+def passChangewithout(request):
+    # Authenticate user direct go to profile page not login page:
+    # Jodi authenticate hoy:
+    if request.user.is_authenticated:   
+        if request.method == "POST":
+            form = SetPasswordForm(user=request.user, data = request.POST)
+            if form.is_valid():
+                form.save()
+                # update_session_auth_hash(request, form.cleaned_data['user'])  #Password Update korbe
+                
+                # only data:
+                update_session_auth_hash(request, request.user)    #Password Update Korbe.
+                return redirect('profile')
+        
+        else:
+            form = SetPasswordForm(user=request.user)
+        return render(request, "passchange.html", {"form" : form})
+    
+    # ar jodi authenticate na hoy:
+    else:
+        return redirect("login")
