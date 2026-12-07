@@ -1,5 +1,8 @@
 from django.shortcuts import render, redirect
 from .import forms
+# an authentication form import:
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth import authenticate, login
 
 
 # Before Built-In Functions:
@@ -32,6 +35,7 @@ from .import forms
 
 
 # After Built-In Functions:
+# Page Registration:
 def register(request):
     # Backend work ----> Author er form er data save
     # POST request hole:
@@ -46,4 +50,26 @@ def register(request):
        registerForm = forms.RegistrationForm()    
        
          
-    return render(request, 'register.html', {'form' : registerForm}) 
+    return render(request, 'register.html', {'form' : registerForm, 'type' : 'Register'}) 
+
+
+# Login Page:
+def userLoging(request):
+    if request.method == "POST":
+        form = AuthenticationForm(request, request.POST)
+        if form.is_valid():
+            username = form.cleaned_data['username']
+            usserpass = form.cleaned_data['userpass']
+            
+            # user j name & pass dichhe ta authenticate ki na ta check:
+            user = authenticate(username = username, usserpass = usserpass)
+            
+            if user is not None:
+                login(request, user)
+                return redirect('profile')
+            else:
+                return redirect('register')
+    
+    else:
+        form = AuthenticationForm()
+        return render(request, 'register.html', {'form' : form, 'type' : 'Login'})
