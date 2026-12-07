@@ -3,6 +3,8 @@ from .import forms
 # an authentication form import:
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import authenticate, login
+# import messages:
+from django.contrib import messages
 
 
 # Before Built-In Functions:
@@ -43,6 +45,7 @@ def register(request):
         registerForm = forms.RegistrationForm(request.POST)
         if registerForm.is_valid():
             registerForm.save()
+            messages.success(request, "Account Created Successfully")
             return redirect('register')
     
     # GET request hole:
@@ -65,11 +68,13 @@ def userLoging(request):
             user = authenticate(username = username, usserpass = usserpass)
             
             if user is not None:
+                messages.success(request, "Logged in Successfully")
                 login(request, user)
                 return redirect('profile')
             else:
                 return redirect('register')
     
     else:
+        messages.warning(request, "Login Information Incorrect")
         form = AuthenticationForm()
         return render(request, 'register.html', {'form' : form, 'type' : 'Login'})
