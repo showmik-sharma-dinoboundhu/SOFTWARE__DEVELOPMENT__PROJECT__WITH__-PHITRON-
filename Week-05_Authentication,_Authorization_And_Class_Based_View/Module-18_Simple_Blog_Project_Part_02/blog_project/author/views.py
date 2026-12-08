@@ -5,6 +5,9 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import authenticate, login
 # import messages:
 from django.contrib import messages
+# import login_required:
+from django.contrib.auth.decorators import login_required
+
 
 
 # Before Built-In Functions:
@@ -58,23 +61,45 @@ def register(request):
 
 # Login Page:
 def userLoging(request):
+    form = AuthenticationForm(request, data=request.POST or None)
+
     if request.method == "POST":
-        form = AuthenticationForm(request, request.POST)
         if form.is_valid():
             username = form.cleaned_data['username']
-            usserpass = form.cleaned_data['userpass']
-            
-            # user j name & pass dichhe ta authenticate ki na ta check:
-            user = authenticate(username = username, usserpass = usserpass)
-            
+            password = form.cleaned_data['password']
+
+            user = authenticate(username=username, password=password)
+
             if user is not None:
-                messages.success(request, "Logged in Successfully")
                 login(request, user)
+                messages.success(request, "Logged in Successfully")
                 return redirect('profile')
-            else:
-                return redirect('register')
-    
+
+            messages.warning(request, "Login Information Incorrect")
+
+        else:
+            messages.warning(request, "Login Information Incorrect")
+
+    return render(request, 'register.html', {
+        'form': form,
+        'type': 'Login'
+    })
+
+
+
+# profile page:
+@login_required
+def profile(request):
+    if request.method == "POST":
+        profileForm = forms.ChangeUserForm(request.POST, instance = request.user)
+        if profileForm.is_valid():
+            profileForm.save()
+            messages.success(request, "Profile Created Successfully")
+            return redirect('profile')
+        
+    # GET request hole:
     else:
-        messages.warning(request, "Login Information Incorrect")
-        form = AuthenticationForm()
-        return render(request, 'register.html', {'form' : form, 'type' : 'Login'})
+       profileForm = forms.ChangeUserForm(instance = request.user)              
+             
+    return render(request, 'profile.html', {'form' : profileForm, 'type' : 'profile'}) 
+    
