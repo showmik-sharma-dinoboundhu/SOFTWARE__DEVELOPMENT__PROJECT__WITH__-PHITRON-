@@ -1,12 +1,14 @@
 from django.shortcuts import render, redirect
 from .import forms
 # an authentication form import:
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth import authenticate, login
 # import messages:
 from django.contrib import messages
 # import login_required:
 from django.contrib.auth.decorators import login_required
+# Password hash type:
+from django.contrib.auth import update_session_auth_hash
 
 
 
@@ -102,4 +104,25 @@ def profile(request):
        profileForm = forms.ChangeUserForm(instance = request.user)              
              
     return render(request, 'profile.html', {'form' : profileForm, 'type' : 'profile'}) 
+    
+    
+
+# Pass Change Page:
+def passChange(request):
+    if request.method == "POST":
+        form = PasswordChangeForm(request.user, request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Password Updated Successfully")
+            
+            # Password Hash: 
+            update_session_auth_hash(request, form.user)
+            return redirect('profile')
+        
+    # GET request hole:
+    else:
+        form = PasswordChangeForm(user=request.user)
+
+
+    return render(request, 'pass_change.html', {'form' : form}) 
     
