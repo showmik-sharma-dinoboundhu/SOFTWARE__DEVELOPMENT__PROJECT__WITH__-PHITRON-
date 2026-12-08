@@ -12,6 +12,13 @@ def add_posts(request):
     if request.method == "POST":
         posts_form = forms.postsForm(request.POST)
         if posts_form.is_valid():
+            
+            
+            # author show na korano:
+            # posts_form.cleaned_data['author'] = request.user
+            posts_form.instance.author = request.user
+            
+            
             posts_form.save()
             return redirect('add_posts')
         

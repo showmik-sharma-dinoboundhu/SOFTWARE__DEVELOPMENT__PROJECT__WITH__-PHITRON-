@@ -92,18 +92,22 @@ def userLoging(request):
 # profile page:
 @login_required
 def profile(request):
-    if request.method == "POST":
-        profileForm = forms.ChangeUserForm(request.POST, instance = request.user)
-        if profileForm.is_valid():
-            profileForm.save()
-            messages.success(request, "Profile Created Successfully")
-            return redirect('profile')
+    # if request.method == "POST":
+    #     profileForm = forms.ChangeUserForm(request.POST, instance = request.user)
+    #     if profileForm.is_valid():
+    #         profileForm.save()
+    #         messages.success(request, "Profile Created Successfully")
+    #         return redirect('profile')
         
-    # GET request hole:
-    else:
-       profileForm = forms.ChangeUserForm(instance = request.user)              
+    # # GET request hole:
+    # else:
+    #    profileForm = forms.ChangeUserForm(instance = request.user)              
              
-    return render(request, 'profile.html', {'form' : profileForm, 'type' : 'profile'}) 
+    # return render(request, 'profile.html', {'form' : profileForm, 'type' : 'profile'}) 
+    
+    
+    # after edit profile:
+    return render(request, 'profile.html') 
     
     
 
@@ -125,4 +129,23 @@ def passChange(request):
 
 
     return render(request, 'pass_change.html', {'form' : form}) 
+    
+    
+
+
+# Edit profile page:
+@login_required
+def editProfile(request):
+    if request.method == "POST":
+        profileForm = forms.ChangeUserForm(request.POST, instance = request.user)
+        if profileForm.is_valid():
+            profileForm.save()
+            messages.success(request, "Profile Edited Successfully")
+            return redirect('profile')
+        
+    # GET request hole:
+    else:
+       profileForm = forms.ChangeUserForm(instance = request.user)              
+             
+    return render(request, 'update_profile.html', {'form' : profileForm, 'type' : 'profile'}) 
     
