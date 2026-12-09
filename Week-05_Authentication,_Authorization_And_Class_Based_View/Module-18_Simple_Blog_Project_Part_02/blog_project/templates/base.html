@@ -36,13 +36,15 @@
            <a class="nav-link" href="{% url "add_posts" %}">Add Post</a>
          </li>
          {% endif %}
-
-       
-
       </ul>
+
+
           {% if request.user.is_authenticated %}
             <li class="nav-item">
               <a class="btn btn-warning text-dark ms-2 mx-2" href="{% url "profile" %}">Profile</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-danger text-dark ms-2 mx-2" href="{% url "userLogout" %}">Logout</a>
             </li>
           {% else %}
           <ul class="navbar-nav ms-auto">

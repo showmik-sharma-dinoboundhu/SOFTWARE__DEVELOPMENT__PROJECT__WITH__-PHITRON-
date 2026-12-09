@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from .import forms
 # an authentication form import:
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 # import messages:
 from django.contrib import messages
 # import login_required:
@@ -155,4 +155,13 @@ def editProfile(request):
        profileForm = forms.ChangeUserForm(instance = request.user)              
              
     return render(request, 'update_profile.html', {'form' : profileForm, 'type' : 'profile'}) 
-    
+
+
+
+
+
+
+# Work of Logout:
+def userLogout(request):
+    logout(request)
+    return redirect("userLogin")

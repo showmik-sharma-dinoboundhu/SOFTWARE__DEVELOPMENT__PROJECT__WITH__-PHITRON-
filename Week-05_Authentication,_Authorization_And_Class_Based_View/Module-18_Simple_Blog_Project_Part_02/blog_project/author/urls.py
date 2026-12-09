@@ -8,5 +8,6 @@ urlpatterns = [
     path('profile/', views.profile, name='profile'),
     path('profile/editProfile/', views.editProfile, name='editProfile'),  
     path('profile/editProfile/passChange/', views.passChange, name='passChange'),  
-    
+    path('logout/', views.userLogout, name='userLogout'),
+
 ]
