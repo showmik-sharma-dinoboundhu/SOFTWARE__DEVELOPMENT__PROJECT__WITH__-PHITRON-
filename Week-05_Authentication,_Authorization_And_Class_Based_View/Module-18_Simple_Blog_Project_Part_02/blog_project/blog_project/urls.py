@@ -25,4 +25,5 @@ urlpatterns = [
     path('author/', include('author.urls')),
     path('categories/', include('categories.urls')),
     path('posts/', include('posts.urls')),
+    path('categories/<slug:categories_slug>',views.home, name='categories_wise_post'),
 ]

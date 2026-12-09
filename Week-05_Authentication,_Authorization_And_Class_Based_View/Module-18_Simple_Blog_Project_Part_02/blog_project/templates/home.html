@@ -6,9 +6,9 @@
         <div class="col-2">
             {% for i in categories %}
             <div class="form-check">
-                <input class="form-check-input" type="radio" name="{{i.name}}" id="{{i.id}}" >
-                <label class="form-check-label" for="flexRadioDefault2">
-                    {{i.name}}
+                <input class="form-check-input" type="radio" name="categories" id="{{i.id}}" >
+                <label class="form-check-label" for="{{i.id}}">
+                    <a href="{% url "categories_wise_post" i.slug %}">{{i.name}}</a>
                 </label>
             </div>
             {% endfor %}
@@ -16,6 +16,7 @@
 
         {% comment %} Code we have before {% endcomment %}
         <div class="col-10">
+            <h4> {{data | length}} Result Found </h4>
             <div class="d-flex flex-wrap justify-content-center px-5 pt-5">
             {% for post in data %}
             <div class="col-sm-3 mb-4">
