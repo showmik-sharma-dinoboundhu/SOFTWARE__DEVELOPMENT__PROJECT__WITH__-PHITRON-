@@ -8,8 +8,9 @@
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">{{post.title}}</h5>
                     <p class="card-text description">{{post.content}}</p>
-
-                    <p>Author : {{post.author.name}}</p>
+                    
+                    {% comment %} <p>Author : {{post.author.name}} </p> {% endcomment %}
+                    <p>Author : {{post.author.first_name}} {{post.author.last_name}} </p>
 
                    <p>
                         Categories:

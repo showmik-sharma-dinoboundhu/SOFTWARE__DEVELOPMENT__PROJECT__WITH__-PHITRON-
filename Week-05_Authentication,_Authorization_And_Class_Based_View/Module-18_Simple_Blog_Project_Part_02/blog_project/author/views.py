@@ -9,6 +9,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 # Password hash type:
 from django.contrib.auth import update_session_auth_hash
+# Profile e post:
+from posts.models import posts
 
 
 
@@ -106,8 +108,13 @@ def profile(request):
     # return render(request, 'profile.html', {'form' : profileForm, 'type' : 'profile'}) 
     
     
+    
+    # Post seen in profile page:
+    data = posts.objects.filter(author = request.user)
+    
+    
     # after edit profile:
-    return render(request, 'profile.html') 
+    return render(request, 'profile.html', {"data" : data}) 
     
     
 

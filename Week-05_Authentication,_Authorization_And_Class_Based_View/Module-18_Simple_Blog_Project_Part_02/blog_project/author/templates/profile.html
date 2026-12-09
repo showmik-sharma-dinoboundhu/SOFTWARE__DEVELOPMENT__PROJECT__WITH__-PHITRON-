@@ -1,17 +1,42 @@
 {% extends "base.html" %}
 {% load crispy_forms_tags %}
-
 {% block content%}
-    {% comment %} <h1>This is Add Author Page.</h1> {% endcomment %}
-    {% comment %} {{form}} {% endcomment %}
 
-<form style="width: 50%; margin: auto" method='post'>
-        <h1>This is Profile Page.</h1>
-        <a class="btn btn-warning btn-small" href="{% url "passChange" %}">Change Password</a>
 
-        {% csrf_token %}
-        {{form | crispy}}
-        <button type="submit" class="btn btn-primary mb-4">Submit</button>
-    </form>
+<div>
+    <a class="btn btn-primary" href="{% url "editProfile" %}">Edit Your Profile</a>
+</div>
 
+<div class="d-flex flex-wrap justify-content-center px-5 pt-5">
+        {% for post in data %}
+            <div class="col-sm-3 mb-4">
+            <div class="card mx-2 h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{post.title}}</h5>
+                    <p class="card-text description">{{post.content}}</p>
+
+                    {% comment %} <p>Author : {{post.author.name}}</p> {% endcomment %}
+                    <p>Author : {{post.author.first_name}} {{post.author.last_name}} </p>
+
+                   <p>
+                        Categories:
+
+                        {% for cat in post.catagories.all %}
+                            <button class="btn btn-primary btn-sm m-2" disabled>
+                                {{ cat.name }}
+                            </button>
+                        {% empty %}
+                        <button class="btn btn-primary btn-sm m-2" disabled>
+                                No categories found!
+                        </button>
+                        {% endfor %}
+                    </p>
+                    <a href="{% url "edit_posts" post.id %}" class="btn btn-warning">Edit</a>
+                    <a href="{% url "delete_post" post.id %}" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
 {% endblock %}
