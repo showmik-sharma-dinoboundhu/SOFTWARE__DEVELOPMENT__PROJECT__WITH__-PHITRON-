@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block body %}
+  <h1>Profile Page</h1>
+  <h1>This is {{user}} </h1>
+  <div>
+      <h1>Hello Welcome to my page.</h1>
+            <form method = "POST" novalidate>
+                {% csrf_token %}
+                
+                {% for fm in form %}
+                  <div>
+                    {{fm.label_tag}}
+                    {{fm}}
+                    {{fm.errors | striptags}}
+                  </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+    </div>
+{% endblock  %}
