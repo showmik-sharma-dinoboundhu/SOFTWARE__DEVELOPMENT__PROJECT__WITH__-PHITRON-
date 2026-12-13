@@ -10,4 +10,4 @@ class RegistrationForm(UserCreationForm):
     
     class Meta: # type: ignore
         model = User
-        fields = ["username", "first_name", "last_name"]
+        fields = ["username", "first_name", "last_name", "email"]

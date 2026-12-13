@@ -42,10 +42,12 @@ def userlogin(request):
             user = AuthenticationForm(username = username, userpass = userpass)
             if username is not None:
                 login(request, user) # type: ignore
-                return redirect("profile")
-    
-    return render(request, "login.html")
+            return redirect("profile")
+        
+    else:
+        form = AuthenticationForm()
+        return render(request, "login.html", {"form" : form})
 
 
 def profile(request):
-    return render(request, "profile.html")
+    return render(request, "profile.html", {"user" : request.user})
