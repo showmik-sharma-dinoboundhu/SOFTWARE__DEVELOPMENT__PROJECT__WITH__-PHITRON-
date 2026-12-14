@@ -126,5 +126,6 @@ def delete_post(request,id):
 # Using Class Based view to Delete_Posts:
 class deletePostsView(DeleteView):
     model = models.posts
-    template_name = "add_posts.html"
-    success_url = reverse_lazy("home")
+    template_name = "delete.html"
+    pk_url_kwarg = "id"
+    success_url = reverse_lazy("profile")

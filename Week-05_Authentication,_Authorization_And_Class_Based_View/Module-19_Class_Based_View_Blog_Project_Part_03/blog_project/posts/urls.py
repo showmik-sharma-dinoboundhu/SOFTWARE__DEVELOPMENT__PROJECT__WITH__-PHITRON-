@@ -10,6 +10,7 @@ urlpatterns = [
     path('edit/<int:id>', views.editPostsView.as_view(), name='edit_posts'),
     
     
-    path('delete/<int:id>/', views.delete_post, name='delete_post'),
+    # path('delete/<int:id>/', views.delete_post, name='delete_post'),
+    path('delete/<int:id>/', views.deletePostsView.as_view(), name='delete_post'),
     
 ]
