@@ -4,10 +4,18 @@ from . import models
 # import login_required:
 from django.contrib.auth.decorators import login_required
 
-# class based view create view:
+# class based view createView:
 from django.views.generic import CreateView
 # reverse_lazy() import:
 from django.urls import reverse_lazy
+
+# class base view to UpdateView or EditView:
+from django.views.generic import UpdateView
+
+# Class base view to DeleteView:
+from django.views.generic import DeleteView
+
+
 
 
 
@@ -92,9 +100,31 @@ def edit_posts(request, id):
 
 
 
+# Using Class based View to Edit_Posts:
+class editPostsView(UpdateView):
+    model = models.posts
+    form_class = forms.postsForm
+    template_name = "add_posts.html"
+    pk_url_kwarg = "id"
+    success_url = reverse_lazy("profile")
+
+
+
+
+
+
 
 @login_required
 def delete_post(request,id):
         post = models.posts.objects.get(pk = id) #pk = pirmary key
         post.delete()
         return redirect('homepage')
+
+
+
+
+# Using Class Based view to Delete_Posts:
+class deletePostsView(DeleteView):
+    model = models.posts
+    template_name = "add_posts.html"
+    success_url = reverse_lazy("home")
