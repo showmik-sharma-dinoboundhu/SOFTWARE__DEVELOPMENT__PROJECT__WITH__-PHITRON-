@@ -15,6 +15,9 @@ from django.views.generic import UpdateView
 # Class base view to DeleteView:
 from django.views.generic import DeleteView
 
+# fun @login_required exchance of class to use decorator:
+from django.utils.decorators import method_decorator
+
 
 
 
@@ -51,6 +54,7 @@ def add_posts(request):
  
  
 #  Class based view of add_posts:
+@method_decorator(login_required, name="dispatch")
 class addPostCreateView(CreateView):
     model = models.posts
     form_class = forms.postsForm
@@ -101,6 +105,7 @@ def edit_posts(request, id):
 
 
 # Using Class based View to Edit_Posts:
+@method_decorator(login_required, name="dispatch")
 class editPostsView(UpdateView):
     model = models.posts
     form_class = forms.postsForm
@@ -124,6 +129,7 @@ def delete_post(request,id):
 
 
 # Using Class Based view to Delete_Posts:
+@method_decorator(login_required, name="dispatch")
 class deletePostsView(DeleteView):
     model = models.posts
     template_name = "delete.html"
