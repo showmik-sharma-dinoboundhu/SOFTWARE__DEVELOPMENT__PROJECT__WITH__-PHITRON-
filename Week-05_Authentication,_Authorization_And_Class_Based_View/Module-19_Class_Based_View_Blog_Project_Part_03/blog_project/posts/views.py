@@ -15,8 +15,11 @@ from django.views.generic import UpdateView
 # Class base view to DeleteView:
 from django.views.generic import DeleteView
 
-# fun @login_required exchance of class to use decorator:
+# fun @login_required exchance of class to use @mehtod_decorator:
 from django.utils.decorators import method_decorator
+
+# Class base view to LoginView:
+from django.contrib.auth.views import LoginView
 
 
 
@@ -112,8 +115,6 @@ class editPostsView(UpdateView):
     template_name = "add_posts.html"
     pk_url_kwarg = "id"
     success_url = reverse_lazy("profile")
-
-
 
 
 
