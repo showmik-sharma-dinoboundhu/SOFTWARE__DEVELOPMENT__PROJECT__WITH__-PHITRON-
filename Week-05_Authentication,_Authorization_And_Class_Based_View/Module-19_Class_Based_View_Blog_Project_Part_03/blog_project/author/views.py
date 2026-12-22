@@ -12,6 +12,16 @@ from django.contrib.auth import update_session_auth_hash
 # Profile e post:
 from posts.models import posts
 
+# Class base view to LoginView:
+from django.contrib.auth.views import LoginView
+
+# reverse_lazy() import:
+from django.urls import reverse_lazy
+
+# Clas Base View To LogoutView:
+from django.contrib.auth.views import LogoutView
+
+
 
 
 # Before Built-In Functions:
@@ -88,6 +98,35 @@ def userLoging(request):
         'form': form,
         'type': 'Login'
     })
+
+
+
+
+# Class base view to Login Work:
+class userLoginview(LoginView):
+    template_name = 'register.html'
+    # success_url = reverse_lazy('profile')
+    
+    # Another:
+    def get_success_url(self):
+        return reverse_lazy('profile')
+
+    # jodi form valid hoy:
+    def form_valid(self, form):
+        messages.success(self.request, 'Logged In Successful')
+        return super().form_valid(form)
+    
+    # Jodi Fomr Invalid Hoy:
+    def form_invalid(self, form):
+        messages.success(self.request, 'Logged In Information Incorrect')
+        return super().form_invalid(form)
+    
+    # data type will get:
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['type'] = 'Login'
+        return context
+
 
 
 
