@@ -1,3 +1,5 @@
+{% csrf_token %}
+
 <!doctype html>
 <html lang="en" dir="ltr">
   <head>
@@ -25,10 +27,6 @@
          <li class="nav-item">
            <a class="nav-link active" aria-current="page" href="{% url "homepage" %}">Home</a>
          </li>
-         <li class="nav-item">
-           <a class="nav-link" href="#">Features</a>
-         </li>
-         
          <li class="nav-item">
            <a class="nav-link" href="{% url "add_categories" %}">Add Catagories</a>
          </li>

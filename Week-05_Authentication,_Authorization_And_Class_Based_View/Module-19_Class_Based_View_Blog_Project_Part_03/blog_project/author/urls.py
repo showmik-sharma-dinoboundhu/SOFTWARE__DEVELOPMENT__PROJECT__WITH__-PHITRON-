@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.urls import path
 from .import views
+from django.contrib.auth.views import LogoutView
+
 
 urlpatterns = [
     path('register/', views.register, name='register'),
@@ -14,6 +16,7 @@ urlpatterns = [
       
     path('profile/editProfile/passChange/', views.passChange, name='passChange'),  
     
+    # path('logout/', views.userLogout, name='userLogout'),
     path('logout/', views.userLogout, name='userLogout'),
 
 ]
