@@ -18,6 +18,11 @@ from django.contrib import admin
 from django.urls import path, include
 from . import views
 
+# Media file dJango Import files:
+from django.conf import settings
+from django.conf.urls.static import static
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -26,4 +31,8 @@ urlpatterns = [
     path('categories/', include('categories.urls')),
     path('posts/', include('posts.urls')),
     path('categories/<slug:categories_slug>',views.home, name='categories_wise_post'),
+    
 ]
+# Media files in DJango:
+urlpatterns += static(settings.MEDIA_URL,
+                        document_root=settings.MEDIA_ROOT)

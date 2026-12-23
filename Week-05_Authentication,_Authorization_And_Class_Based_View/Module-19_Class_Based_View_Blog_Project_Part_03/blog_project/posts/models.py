@@ -13,9 +13,15 @@ class posts(models.Model):
     
     author = models.ForeignKey(User, on_delete=models.CASCADE)
     
-    
     # title show
     def __str__(self):
         return self.title
     
+     
+    # Media Files In DJango:
+    # Global Media folder:
+        # image = models.ImageField(upload_to='uploads/', blank=True, null=True)
     
+    # Apps Media Folders:
+    image = models.ImageField(upload_to='posts/Media/uploads/', blank=True, null=True)
+        

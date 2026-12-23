@@ -16,7 +16,7 @@ urlpatterns = [
       
     path('profile/editProfile/passChange/', views.passChange, name='passChange'),  
     
-    # path('logout/', views.userLogout, name='userLogout'),
     path('logout/', views.userLogout, name='userLogout'),
+    # path('logout/', views.LogoutView.as_view(), name='userLogout'),
 
 ]
