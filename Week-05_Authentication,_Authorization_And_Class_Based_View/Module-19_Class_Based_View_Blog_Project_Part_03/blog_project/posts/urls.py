@@ -13,4 +13,6 @@ urlpatterns = [
     # path('delete/<int:id>/', views.delete_post, name='delete_post'),
     path('delete/<int:id>/', views.deletePostsView.as_view(), name='delete_post'),
     
+    # Post details view:
+    path("details/<int:pk>/", views.postsDetailsview.as_view(), name="posts_details"),
 ]

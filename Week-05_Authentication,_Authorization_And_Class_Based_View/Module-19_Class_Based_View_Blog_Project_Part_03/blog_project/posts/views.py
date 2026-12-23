@@ -4,23 +4,25 @@ from . import models
 # import login_required:
 from django.contrib.auth.decorators import login_required
 
-# class based view createView:
+# class based view to import createView:
 from django.views.generic import CreateView
 # reverse_lazy() import:
 from django.urls import reverse_lazy
 
-# class base view to UpdateView or EditView:
+# class base view to import UpdateView or EditView:
 from django.views.generic import UpdateView
 
-# Class base view to DeleteView:
+# Class base view to import DeleteView:
 from django.views.generic import DeleteView
 
 # fun @login_required exchance of class to use @mehtod_decorator:
 from django.utils.decorators import method_decorator
 
-# Class base view to LoginView:
+# Class base view to import LoginView:
 from django.contrib.auth.views import LoginView
 
+# Class base view to import DetailView:
+from django.views.generic import DetailView
 
 
 
@@ -136,3 +138,12 @@ class deletePostsView(DeleteView):
     template_name = "delete.html"
     pk_url_kwarg = "id"
     success_url = reverse_lazy("profile")
+
+
+
+
+# Class Based View for Post Details After Entering The Link:
+class postsDetailsview(DetailView):
+    model = models.posts
+    # pk_url_kwarg = 'pk'
+    template_name = "posts_details.html"
