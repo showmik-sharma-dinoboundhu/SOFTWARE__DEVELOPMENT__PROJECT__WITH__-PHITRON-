@@ -27,7 +27,7 @@ class posts(models.Model):
     
 
 # Comments Section In Blog Projecct:
-class commentSection(models.Model):
+class commentsSection(models.Model):
     post = models.ForeignKey(posts, on_delete=models.CASCADE, related_name="comments")
     name = models.CharField(max_length=30)
     email = models.EmailField(unique=True)

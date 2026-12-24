@@ -147,3 +147,23 @@ class postsDetailsview(DetailView):
     model = models.posts
     # pk_url_kwarg = 'pk'
     template_name = "posts_details.html"
+    
+    
+    def get_context_data(self,**kwargs):
+        context = super().get_context_data(**kwargs)
+        post = self.object    #post model er obj eikhane store korlam
+        comments = post.comments.all()
+        if self.request.method == "POST":
+            commnet_form = forms.commentsForm(data=self.request.POST)
+            if commnet_form.is_valid():
+                new_comment = commnet_form.save(commit=False)
+                new_comment.post = post # type: ignore
+                new_comment.save() # type: ignore
+        
+        else:
+            commnet_form = forms.commentsForm()
+        
+        context["comments"] = comments
+        context["comment_form"] = commnet_form
+        return context
+        

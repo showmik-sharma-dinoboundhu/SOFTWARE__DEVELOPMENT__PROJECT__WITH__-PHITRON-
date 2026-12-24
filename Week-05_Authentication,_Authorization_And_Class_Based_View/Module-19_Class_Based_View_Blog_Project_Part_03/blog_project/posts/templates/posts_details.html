@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load crispy_forms_tags %}
 
 {% block content %}
  <div class="col-12 mb-4">
@@ -37,4 +38,30 @@
                 </div>
             </div>
         </div>
+
+
+{% comment %} Comment Show korar jonno: {% endcomment %}
+<div class="card m-2">
+    Total comments : {{comments | length}}
+  <div class="card-body">
+    {% for comment in comments %}
+        <p>{{comment.name}}</p>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+
+{% comment %} Cards with no img only text {% endcomment %}
+ <div class="card">
+  <div class="card-body">
+    <form style="width: 50%; margin: auto" method='post'>
+    <h1>This is Add Comment Page.</h1>
+    {% csrf_token %}
+    {{comment_form | crispy}}
+    <button type="submit" class="btn btn-warning">Submit</button>
+</form>
+  </div>
+</div>
 {% endblock  %}
