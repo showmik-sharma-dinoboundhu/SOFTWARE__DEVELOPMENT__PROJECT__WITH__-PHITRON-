@@ -149,21 +149,53 @@ class postsDetailsview(DetailView):
     template_name = "posts_details.html"
     
     
+    
+    # Fun for comments POST method.
+    def post(self, request, *args, **kwargs):
+        commnet_form = forms.commentsForm(data=self.request.POST)
+        post = self.get_object()
+        if commnet_form.is_valid():
+            new_comment = commnet_form.save(commit=False)
+            new_comment.post = post # type: ignore
+            new_comment.save() # type: ignore
+                
+        return self.get(request, *args, **kwargs)
+        
+        
+    
+    
     def get_context_data(self,**kwargs):
+    # Updated Code:
         context = super().get_context_data(**kwargs)
         post = self.object    #post model er obj eikhane store korlam
         comments = post.comments.all()
-        if self.request.method == "POST":
-            commnet_form = forms.commentsForm(data=self.request.POST)
-            if commnet_form.is_valid():
-                new_comment = commnet_form.save(commit=False)
-                new_comment.post = post # type: ignore
-                new_comment.save() # type: ignore
-        
-        else:
-            commnet_form = forms.commentsForm()
+        comment_form = forms.commentsForm()
         
         context["comments"] = comments
-        context["comment_form"] = commnet_form
+        context["comment_form"] = comment_form
         return context
+    
+        
+        
+        
+    # Before Code :
+        # context = super().get_context_data(**kwargs)
+        # post = self.object    #post model er obj eikhane store korlam
+        # comments = post.comments.all()
+        # if self.request.method == "POST":
+        #     commnet_form = forms.commentsForm(data=self.request.POST)
+        #     if commnet_form.is_valid():
+        #         new_comment = commnet_form.save(commit=False)
+        #         new_comment.post = post # type: ignore
+        #         new_comment.save() # type: ignore
+                
+        #         # get POST work to submit comment in page:
+        #         return redirect("post_detail")
+        
+        # else:
+        #     commnet_form = forms.commentsForm()
+        
+        # context["comments"] = comments
+        # context["comment_form"] = commnet_form
+        # return context
         

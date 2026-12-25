@@ -42,12 +42,21 @@
 
 {% comment %} Comment Show korar jonno: {% endcomment %}
 <div class="card m-2">
-    Total comments : {{comments | length}}
-  <div class="card-body">
-    {% for comment in comments %}
-        <p>{{comment.name}}</p>
+    {% comment %} Total comments : {{comments | length}} {% endcomment %}
+    <h5 class="p-3">Total comments : {{comments | length}}</h5>
+
+  {% comment %} <div class="card-body"> {% endcomment %}
+  
+  {% comment %} for comment section look good {% endcomment %}
+  {% for comment in comments %}
+    <div class="card-body border m-2">
+        {% comment %} <p>{{comment.name}}</p> {% endcomment %}
+
+        {% comment %}comment sundor kore dekhar jonno  {% endcomment %}
+         <p><b>{{comment.name}}</b> {{comment.created_on}} </p>
+        <p>{{comment.body}}</p>
+    </div>
     {% endfor %}
-  </div>
 </div>
 
 
