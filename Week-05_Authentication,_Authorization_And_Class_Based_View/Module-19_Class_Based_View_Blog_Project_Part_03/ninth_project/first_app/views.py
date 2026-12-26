@@ -1,0 +1,16 @@
+from django.shortcuts import render
+
+# Create your views here.
+# Cookies:
+def home(request):
+    response = render(request, "home.html")
+    response.set_cookie("name", "showmik")
+    response.set_cookie("name", "dinoboundhu")
+    return response
+
+
+# Cookies found in Get Format:
+def getCookies(request):
+    name = request.COOKIES.get("name")
+    print(request.COOKIES)
+    return render(request, "home.html", {"name" : name})
