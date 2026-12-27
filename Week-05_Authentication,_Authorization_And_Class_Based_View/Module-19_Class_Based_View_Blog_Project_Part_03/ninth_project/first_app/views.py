@@ -27,4 +27,40 @@ def deleteCookies(request):
     response = render(request, "delete.html")
     response.delete_cookie("name")
     return response
+
+
+# Working With Session Framework:
+def setSession(request):
+    data = {
+        "name" : "Showmik",
+        "age" : 24,
+        "language" : "Bangle",
+    }
+    request.session.update(data)
+    return render(request,"home.html")
+
+
+# SQLite DB Fun Browser or Data show:
+def getSession(request):
+    # data = request.session
+    # print(data)
+    # return render(request,"get_session.html", {"data" : data})
     
+    
+    # get all data one by one:
+    name = request.session.get("name", "Guest")
+    age = request.session.get("age")
+    
+    return render(request,"get_session.html", {"name" : name, "age" : age})
+
+
+
+# Delete session:
+def deleteSession(request):
+    # for Particular data from DB:
+    # del request.session["name"]
+    # return render(request, "del_session.html")
+
+    # Delete the whole data from DB:
+    request.session.flush()
+    return render(request, "del_session.html")
