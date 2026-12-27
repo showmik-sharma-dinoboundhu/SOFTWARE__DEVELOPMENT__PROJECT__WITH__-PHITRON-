@@ -3,5 +3,6 @@ from . import views
 
 urlpatterns = [
     path("", views.home),
-    path("", views.getCookies),
+    path("getCookies/", views.getCookies),
+    path("deleteCookies/", views.deleteCookies),
 ]

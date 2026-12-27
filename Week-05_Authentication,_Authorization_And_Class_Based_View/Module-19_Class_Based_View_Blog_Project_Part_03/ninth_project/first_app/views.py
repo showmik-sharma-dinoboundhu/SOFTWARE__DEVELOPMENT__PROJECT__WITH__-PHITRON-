@@ -13,4 +13,12 @@ def home(request):
 def getCookies(request):
     name = request.COOKIES.get("name")
     print(request.COOKIES)
-    return render(request, "home.html", {"name" : name})
+    return render(request, "get_cookies.html", {"name" : name})
+
+
+# Delete Cookies:
+def deleteCookies(request):
+    response = render(request, "delete.html")
+    response.delete_cookie("name")
+    return response
+    
