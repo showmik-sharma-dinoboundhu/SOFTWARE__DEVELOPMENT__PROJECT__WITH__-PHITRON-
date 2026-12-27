@@ -36,8 +36,13 @@ def setSession(request):
         "age" : 24,
         "language" : "Bangle",
     }
+    # Session Delete Time Duration:
+    print(request.session.get_session_cookie_age())
+    print(request.session.get_expriry_date())
+    
     request.session.update(data)
     return render(request,"home.html")
+
 
 
 # SQLite DB Fun Browser or Data show:
