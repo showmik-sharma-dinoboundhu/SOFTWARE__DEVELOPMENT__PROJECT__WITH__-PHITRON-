@@ -1,11 +1,17 @@
 from django.shortcuts import render
 
+# Time period for Cookies:
+from datetime import datetime, timedelta
+
 # Create your views here.
 # Cookies:
 def home(request):
     response = render(request, "home.html")
     response.set_cookie("name", "showmik")
-    response.set_cookie("name", "dinoboundhu")
+    # response.set_cookie("name", "dinoboundhu", max_age=60*3)
+    
+    # Longest Time Period to access Cookies:
+    response.set_cookie("name", "dinoboundhu", expires=datetime.utcnow()+timedelta(days=10))
     return response
 
 
