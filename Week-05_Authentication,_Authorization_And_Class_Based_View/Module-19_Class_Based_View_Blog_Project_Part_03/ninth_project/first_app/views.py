@@ -44,7 +44,7 @@ def setSession(request):
     }
     # Session Delete Time Duration:
     print(request.session.get_session_cookie_age())
-    print(request.session.get_expriry_date())
+    print(request.session.get_expiry_date())
     
     request.session.update(data)
     return render(request,"home.html")
@@ -71,10 +71,11 @@ def getSession(request):
     if "name" in request.session:
         name = request.session.get("name", "Guest")
         age = request.session.get("age")
+        request.session.modified = True
         return render(request,"get_session.html", {"name" : name, "age" : age})
     
     else:
-        return HttpResponse("Your Session Has Been Expired. Login Again")
+        return HttpResponse("Your Session Has Been Expired. Login Again.")
 
 
 
