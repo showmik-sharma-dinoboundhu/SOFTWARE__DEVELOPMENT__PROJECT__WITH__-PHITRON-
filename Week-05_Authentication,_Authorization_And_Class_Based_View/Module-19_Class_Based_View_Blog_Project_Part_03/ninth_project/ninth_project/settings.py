@@ -126,3 +126,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# Implement Session Expired Feature:
+SESSION_COOKIE_AGE=10   # BY DEFAULT ETA 2 WEEK CHILO.

@@ -3,6 +3,12 @@ from django.shortcuts import render
 # Time period for Cookies:
 from datetime import datetime, timedelta
 
+# Implement Session Expired Feature:
+from django.http import HttpResponse
+
+
+
+
 # Create your views here.
 # Cookies:
 def home(request):
@@ -47,16 +53,28 @@ def setSession(request):
 
 # SQLite DB Fun Browser or Data show:
 def getSession(request):
+# all data togather:
     # data = request.session
     # print(data)
     # return render(request,"get_session.html", {"data" : data})
     
     
-    # get all data one by one:
-    name = request.session.get("name", "Guest")
-    age = request.session.get("age")
+# get all data one by one:
+    # name = request.session.get("name", "Guest")
+    # age = request.session.get("age")
     
-    return render(request,"get_session.html", {"name" : name, "age" : age})
+    # return render(request,"get_session.html", {"name" : name, "age" : age})
+
+
+
+# Implement Session Expired Feature:
+    if "name" in request.session:
+        name = request.session.get("name", "Guest")
+        age = request.session.get("age")
+        return render(request,"get_session.html", {"name" : name, "age" : age})
+    
+    else:
+        return HttpResponse("Your Session Has Been Expired. Login Again")
 
 
 
