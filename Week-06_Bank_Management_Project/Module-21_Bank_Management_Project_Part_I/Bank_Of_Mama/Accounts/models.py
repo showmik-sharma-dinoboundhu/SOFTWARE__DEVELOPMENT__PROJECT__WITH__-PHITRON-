@@ -30,6 +30,11 @@ class userBankaccounts(models.Model):
     balance = models.DecimalField(default=0, max_digits=12, decimal_places=2)
     
     
+    # for name show:
+    def __str__(self):
+        return str(self.account_no)
+    
+    
     
 # address handle
 class userAddress(models.Model):
@@ -38,4 +43,8 @@ class userAddress(models.Model):
     city = models.CharField(max_length=100)
     postal_code = models.IntegerField()
     country = models.CharField(max_length=100)
+    
+    # for name show:
+    def __str__(self):
+        return self.user.email
     
